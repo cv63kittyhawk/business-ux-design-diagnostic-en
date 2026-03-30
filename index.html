@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business × UX × Design Diagnostic</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      line-height: 1.7;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      color: #f8fafc;
+    }
+
+    .lead {
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .question-box {
+      margin-top: 24px;
+    }
+
+    .question-count {
+      display: inline-block;
+      font-size: 14px;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+
+    .question {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .yes {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .no {
+      background: #f87171;
+      color: #450a0a;
+    }
+
+    .secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result-section {
+      margin-top: 28px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+      margin-bottom: 28px;
+    }
+
+    .score-card {
+      background: #0b1220;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .score-label {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .score-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .bar {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #60a5fa;
+      width: 0%;
+    }
+
+    .summary-box,
+    .proposal-box,
+    .cta-box,
+    .history-box {
+      background: #0b1220;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #1d4ed8;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .priority-high {
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .priority-mid {
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .priority-low {
+      color: #86efac;
+      font-weight: 700;
+    }
+
+    .cta-button {
+      margin-top: 12px;
+      width: 100%;
+      background: #3b82f6;
+      color: #fff;
+    }
+
+    .small {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .quote {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid #60a5fa;
+      background: rgba(96, 165, 250, 0.08);
+      border-radius: 10px;
+      color: #dbeafe;
+      font-style: italic;
+    }
+
+    @media (max-width: 640px) {
+      .question {
+        font-size: 22px;
+      }
+
+      .btn-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Business × UX × Design Diagnostic</h1>
+      <p class="lead">
+        A simple yes/no diagnostic that breaks business challenges into five areas —
+        <strong>Traffic</strong>, <strong>Value Proposition</strong>, <strong>Clarity</strong>,
+        <strong>Conversion</strong>, and <strong>Retention</strong> — and translates them into
+        scores, key KPIs, recommended actions, and design solutions.
+      </p>
+      <p class="quote">Design is not decoration. It is a translation layer for business problems.</p>
+
+      <div id="questionView" class="question-box">
+        <div class="question-count" id="questionCount"></div>
+        <div class="question" id="questionText"></div>
+        <div class="btn-group">
+          <button class="yes" onclick="answer(true)">Yes</button>
+          <button class="no" onclick="answer(false)">No</button>
+        </div>
+      </div>
+
+      <div id="resultView" class="hidden result-section"></div>
+
+      <div style="margin-top: 18px;">
+        <button class="secondary" onclick="resetDiagnosis()">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        text: "Do you have a stable flow of new customer inquiries?",
+        yes: { traffic: +8 },
+        no:  { traffic: -12 }
+      },
+      {
+        text: "Can your team clearly explain what makes your offer different from competitors?",
+        yes: { value: +8 },
+        no:  { value: -12 }
+      },
+      {
+        text: "Can first-time visitors understand your service and its value at a glance?",
+        yes: { clarity: +8 },
+        no:  { clarity: -12 }
+      },
+      {
+        text: "Is it easy for users to move from interest to inquiry, trial, or purchase?",
+        yes: { conversion: +8 },
+        no:  { conversion: -12 }
+      },
+      {
+        text: "Do existing customers continue using your product or service consistently?",
+        yes: { retention: +8 },
+        no:  { retention: -12 }
+      },
+      {
+        text: "Do you track performance by acquisition channel such as ads, search, and social media?",
+        yes: { traffic: +6 },
+        no:  { traffic: -8 }
+      },
+      {
+        text: "Have prospects ever said your service feels expensive or that the difference is unclear?",
+        yes: { value: -8 },
+        no:  { value: +6 }
+      },
+      {
+        text: "Is your LP or website structured to reduce drop-off before users reach the key action?",
+        yes: { clarity: +6, conversion: +4 },
+        no:  { clarity: -6, conversion: -6 }
+      },
+      {
+        text: "Is the inquiry or sign-up process simple, with minimal effort required from the user?",
+        yes: { conversion: +6 },
+        no:  { conversion: -8 }
+      },
+      {
+        text: "Do you have a system to re-engage users after the first touchpoint, such as CRM, email, or LINE?",
+        yes: { retention: +6 },
+        no:  { retention: -8 }
+      }
+    ];
+
+    const initialScores = {
+      traffic: 20,
+      value: 20,
+      clarity: 20,
+      conversion: 20,
+      retention: 20
+    };
+
+    let scores = { ...initialScores };
+    let currentIndex = 0;
+    let answers = [];
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function applyDelta(deltaObj) {
+      Object.keys(deltaObj).forEach(key => {
+        scores[key] = clamp(scores[key] + deltaObj[key], 0, 20);
+      });
+    }
+
+    function renderQuestion() {
+      if (currentIndex >= questions.length) {
+        renderResult();
+        return;
+      }
+
+      const q = questions[currentIndex];
+      document.getElementById("questionCount").textContent = `Q${currentIndex + 1} / ${questions.length}`;
+      document.getElementById("questionText").textContent = q.text;
+    }
+
+    function answer(isYes) {
+      const q = questions[currentIndex];
+      applyDelta(isYes ? q.yes : q.no);
+
+      answers.push({
+        question: q.text,
+        answer: isYes ? "Yes" : "No"
+      });
+
+      currentIndex += 1;
+      renderQuestion();
+    }
+
+    function getTotalScore() {
+      return Object.values(scores).reduce((sum, v) => sum + v, 0);
+    }
+
+    function getWorstCategory() {
+      return Object.entries(scores).sort((a, b) => a[1] - b[1])[0][0];
+    }
+
+    function getPriorityLabel(score) {
+      if (score <= 8) return '<span class="priority-high">High</span>';
+      if (score <= 14) return '<span class="priority-mid">Medium</span>';
+      return '<span class="priority-low">Low</span>';
+    }
+
+    function categoryMeta(key) {
+      const map = {
+        traffic: {
+          name: "Traffic",
+          issue: "Traffic Strategy Issue",
+          summary: "Awareness and acquisition appear to be weak, which means opportunities may be lost before people even reach the offer.",
+          kpis: ["Monthly sessions", "Channel-level traffic", "CTR", "CPA", "Search ranking"],
+          actions: [
+            "Redefine the target audience",
+            "Reorganize acquisition channels such as social, paid, and SEO",
+            "Reframe the messaging angle",
+            "Create or improve a landing page focused on acquisition"
+          ],
+          design: [
+            "Improve ad and banner creatives",
+            "Unify social media visuals and messaging",
+            "Strengthen the first view of the acquisition LP"
+          ]
+        },
+        value: {
+          name: "Value Proposition",
+          issue: "Value Design Issue",
+          summary: "The value of the service and the reason to choose it are not clear enough, making differentiation weak.",
+          kpis: ["Bounce rate", "Time on page", "Scroll depth", "Drop-off during price comparison"],
+          actions: [
+            "Clarify points of differentiation",
+            "Define the value proposition in clear language",
+            "Rewrite service copy",
+            "Rebuild the information structure around benefits"
+          ],
+          design: [
+            "Refine the first-view message",
+            "Add comparison and proof sections",
+            "Rebuild the LP around the value proposition"
+          ]
+        },
+        clarity: {
+          name: "Clarity",
+          issue: "UX Clarity Issue",
+          summary: "Users may struggle to understand what the business offers and why it matters.",
+          kpis: ["Exit rate", "Page transition rate", "Read depth", "Scroll depth"],
+          actions: [
+            "Review information architecture",
+            "Reorder content by priority",
+            "Fill communication gaps",
+            "Simplify the user path from a user perspective"
+          ],
+          design: [
+            "Refine headline hierarchy",
+            "Break down and reorganize information blocks",
+            "Add diagrams, explainer visuals, or supporting UI"
+          ]
+        },
+        conversion: {
+          name: "Conversion",
+          issue: "Conversion Issue",
+          summary: "Users may understand the offer but still fail to take action, which points to friction in the path to conversion.",
+          kpis: ["CVR", "CTA click-through rate", "Form completion rate", "Exit rate"],
+          actions: [
+            "Optimize CTA placement",
+            "Reduce form friction",
+            "Strengthen trust signals such as case studies and testimonials",
+            "Improve the LP specifically for action-taking"
+          ],
+          design: [
+            "Improve CTA button design",
+            "Optimize form UI",
+            "Create LPs for inquiry, lead capture, or consultation"
+          ]
+        },
+        retention: {
+          name: "Retention",
+          issue: "Retention Issue",
+          summary: "Post-acquisition experience may be too weak, leaving room to improve repeat use and long-term value.",
+          kpis: ["Repeat rate", "LTV", "Churn rate", "Return visit rate", "Email open rate"],
+          actions: [
+            "Review onboarding",
+            "Build or improve CRM flows",
+            "Design better re-engagement timing",
+            "Create incentives for continued use"
+          ],
+          design: [
+            "Improve post-first-use guidance",
+            "Refine my-page and retention flows",
+            "Design email and LP touchpoints for continued engagement"
+          ]
+        }
+      };
+      return map[key];
+    }
+
+    function buildScoreCard(label, score) {
+      const percent = score * 5;
+      return `
+        <div class="score-card">
+          <div class="score-label">${label}</div>
+          <div class="score-value">${score} / 20</div>
+          <div class="bar">
+            <div class="bar-fill" style="width: ${percent}%"></div>
+          </div>
+          <div class="small">Priority: ${getPriorityLabel(score)}</div>
+        </div>
+      `;
+    }
+
+    function renderResult() {
+      document.getElementById("questionView").classList.add("hidden");
+
+      const total = getTotalScore();
+      const worstKey = getWorstCategory();
+      const worst = categoryMeta(worstKey);
+      const sorted = Object.entries(scores).sort((a, b) => a[1] - b[1]);
+      const topIssues = sorted.slice(0, 2).map(([key]) => categoryMeta(key));
+
+      const resultHtml = `
+        <div class="badge">Diagnosis Result</div>
+        <h2>Overall Score: ${total} / 100</h2>
+        <p class="lead">
+          The highest-priority area to address is <strong>${worst.name}</strong>.
+        </p>
+
+        <div class="score-grid">
+          ${buildScoreCard("Traffic", scores.traffic)}
+          ${buildScoreCard("Value Proposition", scores.value)}
+          ${buildScoreCard("Clarity", scores.clarity)}
+          ${buildScoreCard("Conversion", scores.conversion)}
+          ${buildScoreCard("Retention", scores.retention)}
+        </div>
+
+        <div class="summary-box">
+          <h3>1. Summary</h3>
+          <p><strong>${worst.issue}</strong></p>
+          <p>${worst.summary}</p>
+          <p class="small">Lowest-scoring areas: ${topIssues.map(item => item.name).join(" / ")}</p>
+        </div>
+
+        <div class="proposal-box">
+          <h3>2. Key KPIs</h3>
+          <ul>${worst.kpis.map(kpi => `<li>${kpi}</li>`).join("")}</ul>
+        </div>
+
+        <div class="proposal-box">
+          <h3>3. Recommended Actions</h3>
+          <ul>${worst.actions.map(action => `<li>${action}</li>`).join("")}</ul>
+        </div>
+
+        <div class="proposal-box">
+          <h3>4. Design Solutions</h3>
+          <ul>${worst.design.map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>
+
+        <div class="proposal-box">
+          <h3>5. Suggested Proposal Message</h3>
+          <p>
+            <strong>${worst.name}</strong> is currently the top-priority issue. A good next step is to review
+            <strong>${worst.kpis[0]}</strong> and <strong>${worst.kpis[1]}</strong>, then prioritize
+            <strong>${worst.actions[0]}</strong> and <strong>${worst.design[worst.design.length - 1]}</strong>
+            as the first proposal direction.
+          </p>
+        </div>
+
+        <div class="cta-box">
+          <h3>6. Next Steps</h3>
+          <p>
+            Based on this quick diagnosis, the next step is to review the actual LP, website, funnel, and messaging,
+            then organize the improvement priorities into a concrete proposal.
+          </p>
+          <button class="cta-button" onclick="contact()">Talk to us about your design challenges</button>
+          <p class="small">Replace the CTA URL with your actual contact page.</p>
+        </div>
+
+        <div class="history-box">
+          <h3>7. Answer Log</h3>
+          <ul>${answers.map(item => `<li>${item.question}: ${item.answer}</li>`).join("")}</ul>
+        </div>
+      `;
+
+      const resultView = document.getElementById("resultView");
+      resultView.innerHTML = resultHtml;
+      resultView.classList.remove("hidden");
+    }
+
+    function contact() {
+      window.location.href = "https://your-portfolio-site.com/contact";
+    }
+
+    function resetDiagnosis() {
+      scores = { ...initialScores };
+      currentIndex = 0;
+      answers = [];
+
+      document.getElementById("resultView").classList.add("hidden");
+      document.getElementById("resultView").innerHTML = "";
+      document.getElementById("questionView").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
